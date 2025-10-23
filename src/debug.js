@@ -12,14 +12,29 @@
 // This function should print and return a message based on temperature
 
 const fixVariables = (temp) => {
-  if (temp < 30) {
-    const msg = 'Pretty chilly.';
+                                     //message should be declared outside the if else scop using a let keyword but inside the function block scope to be accessed by each condition
+  // if (temp < 30) { 
+  //   const msg = 'Pretty chilly.'; // message is being declared with a const keyword so it cant be reasigned based on the temperature
+  // } else if (temp < 70) {
+  //   const msg = 'Not bad.';
+  // } else if (temp < 100) {
+  //   const msg = 'On the hot side.';
+  // } else {
+  //   const msg = 'I will die of heat.';
+  // }
+  // console.log(msg);
+  // console.log("And that's how I feel about the temp!");
+  // return msg;
+  /* Fixed version */
+         let msg = ""                             
+  if (temp < 30) { 
+     msg = 'Pretty chilly.'; 
   } else if (temp < 70) {
-    const msg = 'Not bad.';
+     msg = 'Not bad.';
   } else if (temp < 100) {
-    const msg = 'On the hot side.';
+     msg = 'On the hot side.';
   } else {
-    const msg = 'I will die of heat.';
+     msg = 'I will die of heat.';
   }
   console.log(msg);
   console.log("And that's how I feel about the temp!");
@@ -33,10 +48,17 @@ const fixVariables = (temp) => {
 // It should NOT mutate the original array
 
 const doubleAllItemsPurely = (arr) => {
+   // for (let i = 0; i < arr.length; i++) {
+  //   arr[i] = arr[i] * 2;
+  // }
+  // return arr;
+  /* Fixed version */
+
+  const newArr = [] //create an empty array to store new array coppied from original
   for (let i = 0; i < arr.length; i++) {
-    arr[i] = arr[i] * 2;
+   newArr.push(arr[i] * 2);  // delete arr[i] assignment and push whatever i is currently and doubled to the newArray using the push method
   }
-  return arr;
+  return newArr;   // return the newArray
 };
 
 // ============================================
@@ -46,8 +68,17 @@ const doubleAllItemsPurely = (arr) => {
 
 const sumArray = (nums) => {
   let sum = 0;
-  for (let i = 1; i < nums; i++) {
-    sum += nums[i];
+  // for (let i = 1; i < nums; i++) { //loop starts at the second index of the array so the first number is skipped. Start at 0 instead.
+  //   sum += nums[i];                 // loop doesnt go through the whole length of the array. fixed by adding .length to the condition
+  // }
+  // return sum;
+  /* Fixed version */
+  
+  // Start at index 0 so the first number is included.
+  // Use nums.length to make sure the loop goes through the whole array.
+  // Add each element to 'sum' to get the total.
+  for (let i = 0; i < nums.length; i++) { 
+    sum += nums[i];                        
   }
   return sum;
 };
